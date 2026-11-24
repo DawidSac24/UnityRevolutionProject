@@ -20,6 +20,8 @@ public class Patrol : MonoBehaviour
     private bool _playerFound = false;
     private Light _light;
     private State _currentState = State.patrol;
+    private float _chaseSpeed = 7f;
+    private float _walkSpeed = 3.5f;
 
 
     private Vector3 GetNextDestination()
@@ -100,6 +102,7 @@ public class Patrol : MonoBehaviour
     
     private void PatrolUpdate()
     {
+        _agent.speed = _walkSpeed;
         if (_light != null) _light.color = Color.green;
         if (_agent.pathPending) return;
         if (_agent.remainingDistance <= _agent.stoppingDistance)
@@ -111,6 +114,7 @@ public class Patrol : MonoBehaviour
     private void ChaseUpdate()
     {
         if (_light != null) _light.color = Color.red;
+        _agent.speed = _chaseSpeed ;
         _agent.SetDestination(_player.transform.position);
     }
 }
