@@ -705,7 +705,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edb53f4fdbc0f4045aae36a6a23738dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameLoopManager
-  loopDuration: 4
+  loopDuration: 4.35
 --- !u!4 &1867421246
 Transform:
   m_ObjectHideFlags: 0
