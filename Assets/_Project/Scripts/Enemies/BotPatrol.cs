@@ -24,7 +24,7 @@ public class Patrol : MonoBehaviour
     private float _walkSpeed = 3.5f;
     private float _distanceStop = 3.5f;
 
-
+ 
     private Vector3 GetNextDestination()
     {
         Transform checkpoint = wayPoints[_index];
