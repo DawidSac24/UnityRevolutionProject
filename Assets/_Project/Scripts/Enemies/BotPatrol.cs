@@ -22,8 +22,10 @@ public class Patrol : MonoBehaviour
     private State _currentState = State.patrol;
     private float _chaseSpeed = 7f;
     private float _walkSpeed = 3.5f;
+    [SerializeField] private float _distanceStop = 3.5f;
+    private float _patrolStoppingDistance;
 
-
+ 
     private Vector3 GetNextDestination()
     {
         Transform checkpoint = wayPoints[_index];
@@ -71,6 +73,7 @@ public class Patrol : MonoBehaviour
     void Start()
     {
         _agent = GetComponent<NavMeshAgent>();
+        _patrolStoppingDistance = _agent.stoppingDistance;
         _agent.SetDestination(GetNextDestination());
 
         var players = GameObject.FindGameObjectsWithTag(TAG_PLAYER);
@@ -103,6 +106,7 @@ public class Patrol : MonoBehaviour
     private void PatrolUpdate()
     {
         _agent.speed = _walkSpeed;
+        _agent.stoppingDistance = _patrolStoppingDistance;
         if (_light != null) _light.color = Color.green;
         if (_agent.pathPending) return;
         if (_agent.remainingDistance <= _agent.stoppingDistance)
@@ -113,8 +117,33 @@ public class Patrol : MonoBehaviour
 
     private void ChaseUpdate()
     {
+        if (_player == null) return;
+
         if (_light != null) _light.color = Color.red;
-        _agent.speed = _chaseSpeed ;
+        _agent.speed = _chaseSpeed;
+        _agent.stoppingDistance = _distanceStop;
         _agent.SetDestination(_player.transform.position);
+
+        float distanceToPlayer = Vector3.Distance(transform.position, _player.transform.position);
+        if (distanceToPlayer <= _distanceStop)
+        {
+            FaceTarget(_player.transform.position);
+        }
+    }
+
+    private void FaceTarget(Vector3 targetPosition)
+    {
+        Vector3 direction = targetPosition - transform.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.RotateTowards(
+                transform.rotation,
+                targetRotation,
+                _agent.angularSpeed * Time.deltaTime
+            );
+        }
     }
 }
