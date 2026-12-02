@@ -12,7 +12,7 @@ public class Patrol : MonoBehaviour
     }
 
     private NavMeshAgent _agent;
-    [SerializeField] private List<Transform> wayPoints;
+    private List<Transform> wayPoints;
     private int _index = 0;
 
     private const string TAG_PLAYER = "Player";
@@ -26,6 +26,22 @@ public class Patrol : MonoBehaviour
     private float _patrolStoppingDistance;
 
  
+    //Hedi : setWapyons en public afin de pouvoir avoir accès dans le spawner et le modifier
+    public void SetWaypoints(List<Transform> assignedWaypoints)
+    {
+        wayPoints = assignedWaypoints;
+        _index = 0;
+
+        if (_agent == null)
+        {
+            _agent = GetComponent<NavMeshAgent>();
+        }
+
+        if (wayPoints != null && wayPoints.Count > 0 && _agent != null && _agent.isOnNavMesh)
+        {
+            _agent.SetDestination(GetNextDestination());
+        }
+    }
     private Vector3 GetNextDestination()
     {
         Transform checkpoint = wayPoints[_index];
@@ -74,7 +90,12 @@ public class Patrol : MonoBehaviour
     {
         _agent = GetComponent<NavMeshAgent>();
         _patrolStoppingDistance = _agent.stoppingDistance;
-        _agent.SetDestination(GetNextDestination());
+
+        //hedi : verifier si un bot se trouve dans la scène pour ne pas avoir d'erreur 
+        if (wayPoints != null && wayPoints.Count > 0 && _agent.isOnNavMesh)
+        {
+            _agent.SetDestination(GetNextDestination());
+        }
 
         var players = GameObject.FindGameObjectsWithTag(TAG_PLAYER);
         if (players.Length == 0)
@@ -109,6 +130,8 @@ public class Patrol : MonoBehaviour
         _agent.stoppingDistance = _patrolStoppingDistance;
         if (_light != null) _light.color = Color.green;
         if (_agent.pathPending) return;
+        //hedi : Empêche GetNextDestination() d'être appelée si la liste de waypoints est vide ou nulle pendant la patrouille
+        if (wayPoints == null || wayPoints.Count == 0) return;
         if (_agent.remainingDistance <= _agent.stoppingDistance)
         {
             _agent.destination = GetNextDestination();
