@@ -25,6 +25,9 @@ public class Patrol : MonoBehaviour
     [SerializeField] private float _distanceStop = 3.5f;
     private float _patrolStoppingDistance;
 
+    public bool IsChasing => _currentState == State.chase;
+    public Transform PlayerTarget => _player != null ? _player.transform : null;
+
  
     private Vector3 GetNextDestination()
     {
