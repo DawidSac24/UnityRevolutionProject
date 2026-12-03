@@ -24,7 +24,7 @@ public class GameLoopManager : MonoBehaviour
         TickTimer();
     }
 
-    private void GameOver()
+    public void GameOver()
     {
         isGameOver = true;
 
