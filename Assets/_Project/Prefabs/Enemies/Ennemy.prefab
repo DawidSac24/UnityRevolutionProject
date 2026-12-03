@@ -82,6 +82,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  _distanceStop: 20
 --- !u!136 &8031403793833749834
 CapsuleCollider:
   m_ObjectHideFlags: 0

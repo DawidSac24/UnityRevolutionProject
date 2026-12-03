@@ -33,7 +33,7 @@ public class spawnerBot : MonoBehaviour
             // Remplace "EnemyPatrol" par le nom de ton script sur le bot
             if (bot.TryGetComponent<Patrol>(out Patrol patrol))
             {
-                patrol.SetWaypoints(chosenWaypoints);
+                // patrol.SetWaypoints(chosenWaypoints);
             }
         }
     }
