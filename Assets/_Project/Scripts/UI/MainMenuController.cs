@@ -5,6 +5,6 @@ public class MainMenuController : MonoBehaviour
 {
        public void StartGame()
     {
-        SceneManager.LoadScene("Mitica_Test");
+        SceneManager.LoadScene("Test_Map");
     }
 }
