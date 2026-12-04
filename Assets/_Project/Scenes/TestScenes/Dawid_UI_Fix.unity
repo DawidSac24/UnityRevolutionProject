@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &88706184 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2022164781385031839, guid: 10e5ad7ad61db500ba1a600bae3ce5a5, type: 3}
+  m_PrefabInstance: {fileID: 694677383}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &694677383
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -301,70 +306,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 218089756879321843, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_Pivot.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 218089756879321843, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_Pivot.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 218089756879321843, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 218089756879321843, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 218089756879321843, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 218089756879321843, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 218089756879321843, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -26
-      objectReference: {fileID: 0}
-    - target: {fileID: 218089756879321843, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -23
-      objectReference: {fileID: 0}
-    - target: {fileID: 1875282782674413252, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_Pivot.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1875282782674413252, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1875282782674413252, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1875282782674413252, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1875282782674413252, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1875282782674413252, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1875282782674413252, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -95
-      objectReference: {fileID: 0}
-    - target: {fileID: 1875282782674413252, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -4
-      objectReference: {fileID: 0}
+    - target: {fileID: 2043246952378170797, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 88706184}
     - target: {fileID: 2564855767628444043, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
       propertyPath: gameLoopManager
       value: 
@@ -449,25 +394,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7469590617122429782, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_Pivot.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7469590617122429782, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7469590617122429782, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -32
-      objectReference: {fileID: 0}
-    - target: {fileID: 7469590617122429782, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 21
-      objectReference: {fileID: 0}
     - target: {fileID: 7790418842886867468, guid: efecffaa1376eae4ab73ace205a4b6c1, type: 3}
       propertyPath: m_Name
-      value: Canvas (1)
+      value: PlayerUI
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

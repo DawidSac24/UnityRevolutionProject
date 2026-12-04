@@ -4,9 +4,10 @@ using UnityEngine;
 public class DashCharges : MonoBehaviour
 {
     // Pass the new charge count (or expose ChargeCount as public) so UI can read it
-    public static event Action<int> OnChargesChanged;
+    public event Action<int> OnChargesChanged;
 
     [SerializeField] private int maxDashCharges = 3;
+    public int MaxDashCharges => maxDashCharges;
     [SerializeField] private int maxAirDashes = 1;
     [SerializeField] private float dashCooldownInSeconds = 3f;
 
