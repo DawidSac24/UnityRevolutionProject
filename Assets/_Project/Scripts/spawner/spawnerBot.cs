@@ -32,7 +32,7 @@ public class spawnerBot : MonoBehaviour
 
             if (bot.TryGetComponent<Patrol>(out Patrol patrol))
             {
-                // patrol.SetWaypoints(chosenWaypoints);
+                patrol.SetWaypoints(chosenWaypoints);
             }
         }
     }
