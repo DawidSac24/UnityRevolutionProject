@@ -20,9 +20,8 @@ public class Weapon : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private Transform muzzlePoint;
-
-    private AudioSource _audioSource;
-    private Animator _animator;
+    private AudioSource audioSource;
+    private Animator animator;
 
     public event Action<uint> OnAmmoChanged;
 
@@ -32,8 +31,8 @@ public class Weapon : MonoBehaviour
 
     private void Awake()
     {
-        _audioSource = GetComponent<AudioSource>();
-        _animator = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
+        animator = GetComponent<Animator>();
     }
 
     public void Start()
@@ -64,7 +63,7 @@ public class Weapon : MonoBehaviour
     {
         Debug.Log("Shot!");
         PlayShootSound();
-        _animator.SetTrigger("Fire");
+        animator.SetTrigger("Fire");
 
         // _ammo--;
         // OnAmmoChanged?.Invoke(_ammo);
@@ -95,6 +94,6 @@ public class Weapon : MonoBehaviour
         if (shootingClips == null || shootingClips.Length == 0) return;
 
         int index = UnityEngine.Random.Range(0, shootingClips.Length);
-        _audioSource.PlayOneShot(shootingClips[index]);
+        audioSource.PlayOneShot(shootingClips[index]);
     }
 }
