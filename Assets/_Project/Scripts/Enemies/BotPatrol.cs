@@ -12,8 +12,8 @@ public class Patrol : MonoBehaviour
     }
 
     private NavMeshAgent _agent;
-    private List<Transform> wayPoints;
-    private int _index = 0;
+    [SerializeField] private List<Transform> wayPoints;
+    private int _index;
 
     private const string TAG_PLAYER = "Player";
     private GameObject _player;
@@ -22,7 +22,7 @@ public class Patrol : MonoBehaviour
     private State _currentState = State.patrol;
     private float _chaseSpeed = 7f;
     private float _walkSpeed = 3.5f;
-    [SerializeField] private float _distanceStop = 3.5f;
+    private float _distanceStop = 20.0f;
     private float _patrolStoppingDistance;
 
     public bool IsChasing => _currentState == State.chase;
@@ -32,6 +32,7 @@ public class Patrol : MonoBehaviour
     //Hedi : setWapyons en public afin de pouvoir avoir accès dans le spawner et le modifier
     public void SetWaypoints(List<Transform> assignedWaypoints)
     {
+        // AssignCurrentWaypoint();
         wayPoints = assignedWaypoints;
         _index = 0;
 
