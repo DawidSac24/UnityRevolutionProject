@@ -2,14 +2,17 @@ using System;
 using _Project.Scripts.Core;
 using UnityEngine;
 
-[RequireComponent(typeof(Animator))]
-public class Weapon : MonoBehaviour
+[RequireComponent(typeof(Animator))] public class Weapon : MonoBehaviour
 {
     [Header("Weapon Stats")] [SerializeField]
     private float damage = 10f;
 
     [SerializeField] private float fireRate = 0.1f;
     [SerializeField] private float range = 100f;
+
+    [Header("Shooting Audio")]
+    [SerializeField] private AudioSource shotSource;
+    [SerializeField] private AudioClip[] shotClips;
 
     [Header("References")] [SerializeField]
     private Transform muzzlePoint;
@@ -35,6 +38,8 @@ public class Weapon : MonoBehaviour
 
     private void ExecuteShot(Transform cameraTransform)
     {
+        PlayShootSound();
+
         RaycastHit hit;
         Debug.DrawRay(muzzlePoint.position, cameraTransform.forward * range, Color.red, 1);
 
@@ -53,5 +58,13 @@ public class Weapon : MonoBehaviour
                 // TODO: Spawn a bullet hole decal or dust particle here
             }
         }
+    }
+
+    private void PlayShootSound()
+    {
+        if (shotSource == null || shotClips == null || shotClips.Length == 0) return;
+
+        int index = UnityEngine.Random.Range(0, shotClips.Length);
+        shotSource.PlayOneShot(shotClips[index]);
     }
 }
