@@ -10,13 +10,14 @@ public class Weapon : MonoBehaviour
     [Header("Weapon Stats")] [SerializeField]
     private float damage = 10f;
 
-    [SerializeField] private uint magazineSize = 12;
+    public uint magazineSize = 12;
     [SerializeField] private float fireRate = 0.1f;
     [SerializeField] private float range = 100f;
 
-    [Header("Shooting Audio")]
+    [Header("Audio")]
     [FormerlySerializedAs("shotClips")]
     [SerializeField] private AudioClip[] shootingClips;
+    [SerializeField] private AudioClip reloadingClip;
 
     [Header("References")]
     [SerializeField] private Transform muzzlePoint;
@@ -25,8 +26,16 @@ public class Weapon : MonoBehaviour
 
     public event Action<uint> OnAmmoChanged;
 
-
     private uint _ammo;
+    private uint ammo
+    {
+        get => +_ammo;
+        set
+        {
+            _ammo = value;
+            OnAmmoChanged?.Invoke(_ammo);
+        }
+    }
     private float _nextFireTime = 0f;
 
     private void Awake()
@@ -42,11 +51,8 @@ public class Weapon : MonoBehaviour
 
     public void TryFire(Transform cameraTransform)
     {
-        // if (_ammo == 0)
-        // {
-        //     Debug.Log("No ammo");
-        //     return;
-        // }
+        if (ammo == 0)
+            return;
 
         if (Time.time >= _nextFireTime)
         {
@@ -57,19 +63,20 @@ public class Weapon : MonoBehaviour
 
     public void TryReload()
     {
+        if (ammo == magazineSize) return;
+
+        ExecuteReload();
     }
 
     private void ExecuteShot(Transform cameraTransform)
     {
-        Debug.Log("Shot!");
         PlayShootSound();
         animator.SetTrigger("Fire");
 
-        // _ammo--;
-        // OnAmmoChanged?.Invoke(_ammo);
+        ammo--;
 
         RaycastHit hit;
-        Debug.DrawRay(muzzlePoint.position, cameraTransform.forward * range, Color.red, 1);
+        // Debug.DrawRay(muzzlePoint.position, cameraTransform.forward * range, Color.red, 1);
 
         if (Physics.Raycast(muzzlePoint.position, cameraTransform.forward, out hit, range))
         {
@@ -88,6 +95,14 @@ public class Weapon : MonoBehaviour
         }
     }
 
+    private void ExecuteReload()
+    {
+        PlayReloadSound();
+        animator.SetTrigger("Reload");
+
+        ammo = magazineSize;
+    }
+
 
     private void PlayShootSound()
     {
@@ -95,5 +110,10 @@ public class Weapon : MonoBehaviour
 
         int index = UnityEngine.Random.Range(0, shootingClips.Length);
         audioSource.PlayOneShot(shootingClips[index]);
+    }
+
+    private void PlayReloadSound()
+    {
+        audioSource.PlayOneShot(reloadingClip);
     }
 }

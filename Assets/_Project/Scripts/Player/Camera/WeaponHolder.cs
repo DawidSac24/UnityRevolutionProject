@@ -78,7 +78,7 @@ public class WeaponManager : MonoBehaviour
     private void OnEnable()
     {
         PlayerInputHandler.OnShootPressed += HandleShoot;
-        // PlayerInputHandler.OnReload
+        PlayerInputHandler.OnReloadPressed += HandleReload;
         PlayerInputHandler.OnWeaponScrolled += HandleScroll;
         PlayerInputHandler.OnWeaponSlotSelected += EquipWeapon;
     }
@@ -86,6 +86,7 @@ public class WeaponManager : MonoBehaviour
     private void OnDisable()
     {
         PlayerInputHandler.OnShootPressed -= HandleShoot;
+        PlayerInputHandler.OnReloadPressed -= HandleReload;
         PlayerInputHandler.OnWeaponScrolled -= HandleScroll;
         PlayerInputHandler.OnWeaponSlotSelected -= EquipWeapon;
     }
