@@ -4,12 +4,12 @@ namespace _Project.Scripts.Player.State
 {
     public abstract class PlayerState
     {
-        protected PlayerStateMachine Player;
+        protected PlayerMovementStateMachine playerMovement;
         protected PlayerMovementConfig Config;
 
-        public PlayerState(PlayerStateMachine sm)
+        public PlayerState(PlayerMovementStateMachine sm)
         {
-            Player = sm;
+            playerMovement = sm;
             Config = sm.MovementConfig;
         }
 
@@ -33,8 +33,8 @@ namespace _Project.Scripts.Player.State
 
         protected void ClearVelocity(bool clearX, bool clearY, bool clearZ)
         {
-            Vector3 velocity = Player.Rb.linearVelocity;
-            Player.Rb.linearVelocity = new Vector3(
+            Vector3 velocity = playerMovement.Rb.linearVelocity;
+            playerMovement.Rb.linearVelocity = new Vector3(
                 clearX ? 0f : velocity.x,
                 clearY ? 0f : velocity.y,
                 clearZ ? 0f : velocity.z
@@ -43,21 +43,22 @@ namespace _Project.Scripts.Player.State
 
         protected void ApplyImpulse(Vector3 impulseForce)
         {
-            Player.Rb.AddForce(impulseForce, ForceMode.Impulse);
+            playerMovement.Rb.AddForce(impulseForce, ForceMode.Impulse);
         }
 
         protected Vector3 GetMovementDirection()
         {
-            Vector2 moveVector = Player.InputHandler.MoveInput;
-            return (Player.transform.forward * moveVector.y + Player.transform.right * moveVector.x).normalized;
+            Vector2 moveVector = playerMovement.InputHandler.MoveInput;
+            return (playerMovement.transform.forward * moveVector.y + playerMovement.transform.right * moveVector.x)
+                .normalized;
         }
 
         protected bool TryGetWallNormal(out Vector3 wallNormal)
         {
             wallNormal = Vector3.zero;
 
-            CapsuleCollider col = Player.Collider;
-            Vector3 center = Player.transform.TransformPoint(col.center);
+            CapsuleCollider col = playerMovement.Collider;
+            Vector3 center = playerMovement.transform.TransformPoint(col.center);
             float checkRadius = col.radius + Config.wallCheckBuffer; // e.g., 0.3f
 
             // Distance from the center to the centers of the top/bottom hemispheres

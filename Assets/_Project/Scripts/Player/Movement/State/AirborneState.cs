@@ -8,7 +8,7 @@ public class AirborneState : ContinuousState
 
     private int _wallJumpCount = 0;
 
-    public AirborneState(PlayerStateMachine player) : base(player)
+    public AirborneState(PlayerMovementStateMachine playerMovement) : base(playerMovement)
     {
     }
 
@@ -27,7 +27,7 @@ public class AirborneState : ContinuousState
         if (IsGrounded())
         {
             ClearJumpCooldowns();
-            Player.ChangeState(Player.WalkingState);
+            playerMovement.ChangeState(playerMovement.WalkingState);
         }
     }
 
@@ -39,9 +39,9 @@ public class AirborneState : ContinuousState
 
     public override void OnDashInput()
     {
-        if (!Player.DashCharges.TryAirDash()) return;
+        if (!playerMovement.DashCharges.TryAirDash()) return;
 
-        Player.ChangeState(Player.DashingState);
+        playerMovement.ChangeState(playerMovement.DashingState);
     }
 
     public override void OnJumpInput()
@@ -65,6 +65,6 @@ public class AirborneState : ContinuousState
     private void ClearJumpCooldowns()
     {
         _wallJumpCount = 0;
-        Player.DashCharges.ClearAirDash();
+        playerMovement.DashCharges.ClearAirDash();
     }
 }

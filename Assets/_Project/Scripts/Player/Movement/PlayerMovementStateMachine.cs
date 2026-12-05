@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(Collider), typeof(Rigidbody))]
 [RequireComponent(typeof(PlayerMovementConfig), typeof(PlayerInputHandler))]
 [RequireComponent(typeof(DashCharges), typeof(RevolutionController))]
-public class PlayerStateMachine : MonoBehaviour
+public class PlayerMovementStateMachine : MonoBehaviour
 {
     public CapsuleCollider Collider { get; private set; }
     public Rigidbody Rb { get; private set; }
@@ -19,7 +19,9 @@ public class PlayerStateMachine : MonoBehaviour
     public AirborneState AirborneState { get; private set; }
     public SlidingState SlidingState { get; private set; }
     public DashingState DashingState { get; private set; }
+
     public DashCharges DashCharges { get; private set; }
+
     // global states
     public RevolutionController RevolutionController { get; private set; }
     public RewindingState RewindingState { get; private set; }

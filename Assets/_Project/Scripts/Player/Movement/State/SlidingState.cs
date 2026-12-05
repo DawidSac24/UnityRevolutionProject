@@ -11,10 +11,10 @@ namespace _Project.Scripts.Player.State
 
         private float _slideStartTime;
 
-        public SlidingState(PlayerStateMachine player) : base(player)
+        public SlidingState(PlayerMovementStateMachine playerMovement) : base(playerMovement)
         {
-            _originalColliderHeight = Player.Collider.height;
-            _originalColliderCenter = Player.Collider.center;
+            _originalColliderHeight = playerMovement.Collider.height;
+            _originalColliderCenter = playerMovement.Collider.center;
         }
 
         public override void Enter()
@@ -32,9 +32,9 @@ namespace _Project.Scripts.Player.State
             }
 
             // // Shrink the collider so the player can slide under obstacles
-            Player.Collider.height = _originalColliderHeight * 0.5f; // Cut height in half
-            Player.Collider.center =
-                new Vector3(0, Player.Collider.height / 2, 0); // Move center down so feet stay on floor
+            playerMovement.Collider.height = _originalColliderHeight * 0.5f; // Cut height in half
+            playerMovement.Collider.center =
+                new Vector3(0, playerMovement.Collider.height / 2, 0); // Move center down so feet stay on floor
 
             _slideStartTime = Time.time;
         }
@@ -54,8 +54,8 @@ namespace _Project.Scripts.Player.State
             }
 
             // Restore original collider size
-            Player.Collider.height = _originalColliderHeight;
-            Player.Collider.center = _originalColliderCenter;
+            playerMovement.Collider.height = _originalColliderHeight;
+            playerMovement.Collider.center = _originalColliderCenter;
         }
 
         public override void LogicUpdate()
@@ -66,10 +66,10 @@ namespace _Project.Scripts.Player.State
             //     Player.ChangeState(Player.WalkingState);
 
             // Stop sliding if the button is released AND the minimum slide duration has passed
-            if (!Player.InputHandler.SlideInput && (Time.time - _slideStartTime > Config.slideDuration) ||
-                Player.Rb.linearVelocity.magnitude < Config.minVelocity)
+            if (!playerMovement.InputHandler.SlideInput && (Time.time - _slideStartTime > Config.slideDuration) ||
+                playerMovement.Rb.linearVelocity.magnitude < Config.minVelocity)
             {
-                Player.ChangeState(Player.WalkingState);
+                playerMovement.ChangeState(playerMovement.WalkingState);
             }
         }
     }

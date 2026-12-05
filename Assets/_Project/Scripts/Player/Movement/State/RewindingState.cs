@@ -10,31 +10,31 @@ public class RewindingState : PlayerState
 
     public bool CanRewind() => Time.time >= _nextRewindTime;
 
-    public RewindingState(PlayerStateMachine sm) : base(sm)
+    public RewindingState(PlayerMovementStateMachine sm) : base(sm)
     {
     }
 
     public override void Enter()
     {
-        Player.RevolutionController.IsRecording = false;
-        Player.Rb.isKinematic = true;
-        _framesSinceLastGhost = Player.RevolutionController.GhostSpawnRate;
-        Player.GameLoopManager.ReverseTimer();
+        playerMovement.RevolutionController.IsRecording = false;
+        playerMovement.Rb.isKinematic = true;
+        _framesSinceLastGhost = playerMovement.RevolutionController.GhostSpawnRate;
+        playerMovement.GameLoopManager.ReverseTimer();
     }
 
     public override void Exit()
     {
-        Player.Rb.isKinematic = false;
-        Player.Rb.linearVelocity = Vector3.zero;
-        Player.Rb.angularVelocity = Vector3.zero;
+        playerMovement.Rb.isKinematic = false;
+        playerMovement.Rb.linearVelocity = Vector3.zero;
+        playerMovement.Rb.angularVelocity = Vector3.zero;
 
-        Player.RevolutionController.Clear();
-        Player.RevolutionController.IsRecording = true;
+        playerMovement.RevolutionController.Clear();
+        playerMovement.RevolutionController.IsRecording = true;
 
-        _nextRewindTime = Time.time + Player.RevolutionController.RewindCooldown;
+        _nextRewindTime = Time.time + playerMovement.RevolutionController.RewindCooldown;
 
         DestroyAllGhosts();
-        Player.GameLoopManager.ReverseTimer();
+        playerMovement.GameLoopManager.ReverseTimer();
     }
 
     public override void LogicUpdate()
@@ -43,19 +43,19 @@ public class RewindingState : PlayerState
 
     public override void PhysicsUpdate()
     {
-        RevolutionController recorder = Player.RevolutionController;
+        RevolutionController recorder = playerMovement.RevolutionController;
 
         if (!recorder.TryPopRewindPoint(out RecordedPoint point))
         {
             // Rewind finished -> hand control back to movement
-            Player.ChangeState(Player.AirborneState);
+            playerMovement.ChangeState(playerMovement.AirborneState);
             return;
         }
 
-        Player.Rb.MovePosition(point.Position);
+        playerMovement.Rb.MovePosition(point.Position);
         if (recorder.EnableRewindCameraOverwrite)
         {
-            Player.Rb.MoveRotation(point.Rotation);
+            playerMovement.Rb.MoveRotation(point.Rotation);
         }
 
         HandleGhostSpawn(recorder);
@@ -74,12 +74,12 @@ public class RewindingState : PlayerState
         if (_framesSinceLastGhost >= recorder.GhostSpawnRate)
         {
             Vector3 spawnPosition = new Vector3(
-                Player.Rb.position.x,
-                Player.Rb.position.y + recorder.GhostSpawnYOffset,
-                Player.Rb.position.z
+                playerMovement.Rb.position.x,
+                playerMovement.Rb.position.y + recorder.GhostSpawnYOffset,
+                playerMovement.Rb.position.z
             );
 
-            _ghosts.Add(Object.Instantiate(recorder.GhostPrefab, spawnPosition, Player.transform.rotation));
+            _ghosts.Add(Object.Instantiate(recorder.GhostPrefab, spawnPosition, playerMovement.transform.rotation));
             _framesSinceLastGhost = 0;
         }
 

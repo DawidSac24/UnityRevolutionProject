@@ -5,7 +5,7 @@ public class WalkingState : GroundedState
 {
     protected override PhysicsParams StatePhysics => Config.walkParams;
 
-    public WalkingState(PlayerStateMachine player) : base(player)
+    public WalkingState(PlayerMovementStateMachine playerMovement) : base(playerMovement)
     {
     }
 
@@ -19,20 +19,20 @@ public class WalkingState : GroundedState
 
     public override void LogicUpdate()
     {
-        Player.DashCharges.TickRecharge(Time.deltaTime);
+        playerMovement.DashCharges.TickRecharge(Time.deltaTime);
 
         base.LogicUpdate();
     }
 
     public override void OnSlideInput()
     {
-        Player.ChangeState(Player.SlidingState);
+        playerMovement.ChangeState(playerMovement.SlidingState);
     }
 
     public override void OnDashInput()
     {
-        if (!Player.DashCharges.TryGroundDash()) return;
+        if (!playerMovement.DashCharges.TryGroundDash()) return;
 
-        Player.ChangeState(Player.DashingState);
+        playerMovement.ChangeState(playerMovement.DashingState);
     }
 }

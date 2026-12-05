@@ -2,7 +2,7 @@ using _Project.Scripts.Player.State;
 
 public abstract class GroundedState : ContinuousState
 {
-    protected GroundedState(PlayerStateMachine player) : base(player)
+    protected GroundedState(PlayerMovementStateMachine playerMovement) : base(playerMovement)
     {
     }
 
@@ -10,13 +10,13 @@ public abstract class GroundedState : ContinuousState
     {
         if (!IsGrounded())
         {
-            Player.ChangeState(Player.AirborneState);
+            playerMovement.ChangeState(playerMovement.AirborneState);
         }
     }
 
 
     public override void OnJumpInput()
     {
-        Player.ChangeState(Player.AirborneState);
+        playerMovement.ChangeState(playerMovement.AirborneState);
     }
 }

@@ -3,14 +3,14 @@ using UnityEngine;
 
 public class DashingState : PlayerState
 {
-    public DashingState(PlayerStateMachine sm) : base(sm)
+    public DashingState(PlayerMovementStateMachine sm) : base(sm)
     {
     }
 
     public override void Enter()
     {
         Dash();
-        Player.ChangeState(Player.LastState);
+        playerMovement.ChangeState(playerMovement.LastState);
     }
 
     public override void Exit()
@@ -30,7 +30,7 @@ public class DashingState : PlayerState
         Vector3 dashDir = GetMovementDirection();
         if (dashDir == Vector3.zero)
         {
-            dashDir = Player.transform.forward;
+            dashDir = playerMovement.transform.forward;
         }
 
         ApplyImpulse(dashDir * Config.dashForce);

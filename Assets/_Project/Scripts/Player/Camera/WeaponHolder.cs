@@ -11,6 +11,7 @@ public class WeaponManager : MonoBehaviour
 
     private int _currentWeaponIndex = 0;
     private Weapon _activeWeaponScript;
+    public Weapon ActiveWeaponScript => _activeWeaponScript;
 
     private void Start()
     {
@@ -38,6 +39,11 @@ public class WeaponManager : MonoBehaviour
     private void HandleShoot()
     {
         _activeWeaponScript.TryFire(_playerCameraTransform);
+    }
+
+    private void HandleReload()
+    {
+        _activeWeaponScript.TryReload();
     }
 
     private void HandleScroll(float scrollY)
@@ -72,6 +78,7 @@ public class WeaponManager : MonoBehaviour
     private void OnEnable()
     {
         PlayerInputHandler.OnShootPressed += HandleShoot;
+        // PlayerInputHandler.OnReload
         PlayerInputHandler.OnWeaponScrolled += HandleScroll;
         PlayerInputHandler.OnWeaponSlotSelected += EquipWeapon;
     }
