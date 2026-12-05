@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
-    public int health { get; set; }
-    public int maxHealth { get; set; }
+    public float health { get; set; }
+    public float maxHealth { get; set; }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -16,7 +16,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
     }
 
-    public void TakeDamage(int ammount)
+    public void TakeDamage(float ammount)
     {
     }
 }

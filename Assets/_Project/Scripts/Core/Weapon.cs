@@ -121,6 +121,10 @@ public class Weapon : MonoBehaviour
             {
                 Debug.Log(hit.transform.name);
                 IDamageable entity = other.GetComponent<IDamageable>();
+                if (entity != null)
+                {
+                    entity.TakeDamage(damage);
+                }
             }
         }
 

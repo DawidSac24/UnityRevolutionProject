@@ -22,7 +22,7 @@ public class Patrol : MonoBehaviour
     private State _currentState = State.patrol;
     private float _chaseSpeed = 7f;
     private float _walkSpeed = 3.5f;
-    private float _distanceStop = 20.0f;
+    private float _distanceStop = 25.0f;
     private float _patrolStoppingDistance;
 
     public bool IsChasing => _currentState == State.chase;
