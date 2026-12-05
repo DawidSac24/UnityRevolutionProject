@@ -20,7 +20,7 @@ public class Weapon : MonoBehaviour
     [Header("Projectile Effects")]
     [SerializeField] private GameObject bulletVfxPrefab;
     [SerializeField] private Transform firePoint;
-    [SerializeField] private float bulletSpeed = 0.05f;
+    [SerializeField] private float bulletSpeed = 0.1f;
     [SerializeField] private float bulletLifeTime = 3f;
     [SerializeField] private GameObject impactPrefab;
 
